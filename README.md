@@ -1,61 +1,92 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<h1>🔐 Laravel Custom Login (No Scaffolding)</h1>
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+<p>
+  A minimal custom login system built with <strong>Laravel 12</strong> — no starter kits or scaffolding like Breeze or Jetstream.<br>
+  Great for beginners who want to understand how authentication works <em>under the hood</em>.
 </p>
 
-## About Laravel
+<hr>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+<h2>🖼️ Screenshots</h2>
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+<p>
+  <img src="https://github.com/user-attachments/assets/bf81a636-3e3b-4886-a275-c7daa53b4587" width="100%" alt="Login page">
+  <img src="https://github.com/user-attachments/assets/34932cf2-9fd5-423c-ac1b-e7e9a1e49387" width="100%" alt="Login error">
+  <img src="https://github.com/user-attachments/assets/c3d3fa74-af0a-4235-a183-eb7872b08ecf" width="100%" alt="Dashboard">
+  <img src="https://github.com/user-attachments/assets/ed05af59-cd83-4c94-9f6d-4f60f4fd9ddc" width="100%" alt="Logout">
+</p>
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+<hr>
 
-## Learning Laravel
+<h2>🚀 Getting Started</h2>
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+<p>Follow these steps to clone and run the project locally:</p>
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+<ol>
+  <li><strong>Clone the repository:</strong><br>
+    <code>git clone https://github.com/your-username/custom-laravel-login.git</code><br>
+    <code>cd custom-laravel-login</code>
+  </li>
+  <li><strong>Install dependencies:</strong><br>
+    <code>composer install</code>
+  </li>
+  <li><strong>Create environment file:</strong><br>
+    <code>cp .env.example .env</code>
+  </li>
+  <li><strong>Generate application key:</strong><br>
+    <code>php artisan key:generate</code>
+  </li>
+  <li><strong>Set up the database:</strong>
+    <ul>
+      <li>Create a new database</li>
+      <li>Update <code>.env</code> with your credentials:</li>
+    </ul>
+    <pre>
+DB_DATABASE=your_database_name
+DB_USERNAME=your_db_user
+DB_PASSWORD=your_db_password
+    </pre>
+  </li>
+  <li><strong>Run migrations:</strong><br>
+    <code>php artisan migrate</code>
+  </li>
+  <li><strong>Start the development server:</strong><br>
+    <code>php artisan serve</code><br>
+    Then visit: <a href="http://127.0.0.1:8000" target="_blank">http://127.0.0.1:8000</a>
+  </li>
+</ol>
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+<hr>
 
-## Laravel Sponsors
+<h2>👤 Default Test User (Optional)</h2>
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+<p>If you want to log in right away, create a user using Laravel Tinker:</p>
 
-### Premium Partners
+<pre>
+php artisan tinker
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 
-## Contributing
+User::create([
+    'name' => 'Test User',
+    'email' => 'test@example.com',
+    'password' => Hash::make('password123'),
+]);
+</pre>
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+<p><strong>Then log in using:</strong></p>
+<ul>
+  <li>Email: <code>test@example.com</code></li>
+  <li>Password: <code>password123</code></li>
+</ul>
 
-## Code of Conduct
+<hr>
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+<h2>💡 Why This Project?</h2>
 
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+<ul>
+  <li>Learn how Laravel authentication works internally</li>
+  <li>Build lightweight Laravel apps without scaffolding</li>
+  <li>Customize auth logic (multi-auth, roles, etc.)</li>
+</ul>
