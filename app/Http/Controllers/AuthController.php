@@ -1,5 +1,7 @@
 <?php
 
+
+
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
@@ -15,24 +17,29 @@ class AuthController extends Controller
         return view('auth.login');
     }
 
-    // Handle login request
+    // Handle login request - UPDATED
     public function login(Request $request)
-    {
-        $credentials = $request->validate([
-            'email' => 'required|email',
-            'password' => 'required',
-        ]);
+{
+    $credentials = $request->validate([
+        'email' => 'required|email',
+        'password' => 'required',
+    ]);
 
-        if (Auth::attempt($credentials)) {
-            $request->session()->regenerate();
-            return redirect()->intended('dashboard');
+    if (Auth::attempt($credentials)) {
+        $request->session()->regenerate();
+        
+        // Explicit redirects (not intended)
+        if (auth()->user()->role === 'admin') {
+            return redirect('/admin/dashboard');  // Direct redirect
         }
-
-        return back()->withErrors([
-            'email' => 'The provided credentials do not match our records.',
-        ]);
+        
+        return redirect('/dashboard');  // Direct redirect
     }
 
+    return back()->withErrors([
+        'email' => 'The provided credentials do not match our records.',
+    ]);
+}
     // Show registration form
     public function showRegisterForm()
     {
@@ -52,11 +59,12 @@ class AuthController extends Controller
             'name' => $validatedData['name'],
             'email' => $validatedData['email'],
             'password' => Hash::make($validatedData['password']),
+            'role' => 'user',
         ]);
 
         Auth::login($user);
 
-        return redirect('/dashboard');
+        return redirect()->route('dashboard'); // Changed to named route
     }
 
     // Handle logout request

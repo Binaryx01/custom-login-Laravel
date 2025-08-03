@@ -4,7 +4,7 @@
 <div class="row justify-content-center">
     <div class="col-md-8">
         <div class="card">
-            <div class="card-header">Dashboard</div>
+            <div class="card-header">User Dashboard</div>
             <div class="card-body">
                 @if (session('status'))
                     <div class="alert alert-success" role="alert">
@@ -12,7 +12,7 @@
                     </div>
                 @endif
 
-                You are logged in!
+                Welcome {{ auth()->user()->name }}!
                 <form method="POST" action="{{ route('logout') }}" class="mt-3">
                     @csrf
                     <button type="submit" class="btn btn-danger">Logout</button>
